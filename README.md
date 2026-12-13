@@ -203,6 +203,20 @@ Compare detectors, including the fusion outputs:
 python -m experiments.compare_detectors length_only/chars transformer/distilroberta-base_a transformer/distilroberta-base_qak sep/mean_answer_layer_16 hybrid/se-sep-lr hybrid/se-sep-avg --n-boot 5000
 ```
 
+## Interactive research app
+
+The Streamlit app lets a user submit a question, a model answer, and optional supporting knowledge, then run one of the saved SEP, SE, or fusion methods. It reuses the project model and saved detector artifacts; it does not train when the app opens. Inference requires the pinned Llama model, Hugging Face access where needed, the saved artifacts under `outputs/`, and the project's CUDA environment.
+
+```powershell
+pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+The model and detector files under `outputs/` must be present locally. The Llama checkpoint is gated; set `HF_TOKEN` in the environment if it is not already available in the Hugging Face cache. The configured inference runtime requires CUDA.
+
+SEP and fusion return validation-threshold classifications. SE reports question-level semantic entropy and a separate answer-cluster mismatch score; its recorded threshold uses an experimental NLI matching rule. Omitting supporting knowledge changes the prompt from the knowledge-conditioned benchmark and the app flags this in the result. All individual-answer outputs are research signals, not factual guarantees.
+
 Run tests:
 
 ```powershell

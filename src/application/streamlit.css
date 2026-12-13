@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{--ink:#1e2927;--muted:#6e7975;--paper:#f5f4ef;--white:#fffefa;--line:#dedfd7;--green:#176b55;--pale:#e8eddf;--amber:#c58a3a;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif}
+html,body,[class*="css"]{font-family:var(--sans)}
+.stApp{background:var(--paper);color:var(--ink)}
+[data-testid="stHeader"]{background:var(--paper)}
+[data-testid="stSidebar"]{display:none}
+.block-container{max-width:1180px;padding-top:1.25rem;padding-bottom:3rem}
+h1,h2,h3{font-family:var(--display)!important;color:var(--ink)!important;letter-spacing:-.045em!important;font-weight:650!important}
+h1{font-size:clamp(2.3rem,4.4vw,3.45rem)!important;line-height:1.12!important}
+h2{font-size:1.8rem!important}h3{font-size:1.25rem!important}
+p,li{line-height:1.7}
+.brand{display:flex;align-items:center;gap:.65rem;font:800 1.05rem var(--display);letter-spacing:-.03em;color:var(--ink);padding-top:.32rem}
+.brand-mark{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.55rem;background:var(--green);color:white;font-size:1rem}
+.eyebrow{font:500 .65rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.lede{max-width:650px;color:var(--muted);font-size:1.03rem;line-height:1.75}
+.small-muted{color:var(--muted);font-size:.76rem}
+.soft-rule{border:0;border-top:1px solid var(--line);margin:1.15rem 0}
+div.stButton>button,button[kind="primaryFormSubmit"]{border-radius:5px;border:1px solid #b5c9be;background:transparent;color:var(--green);min-height:2.6rem;font-weight:600;transition:background .15s ease,color .15s ease}
+div.stButton>button:hover{border-color:var(--green);background:#edf2e9;color:var(--green)}
+div.stButton>button[kind="primary"],button[kind="primaryFormSubmit"]{background:var(--green);border-color:var(--green);color:white}
+div.stButton>button[kind="primary"]:hover,button[kind="primaryFormSubmit"]:hover{background:#105b47;border-color:#105b47;color:white}
+div[data-testid="stRadio"] [role="radiogroup"]{gap:.35rem}
+div[data-testid="stRadio"] label{border-radius:4px;padding:.36rem .72rem;color:#606b66;min-height:2rem}
+div[data-testid="stRadio"] label:has(input:checked){background:#e7eee5;color:var(--green)}
+div[data-testid="stRadio"] label>div:first-child{display:none}
+div[data-testid="stSelectbox"] label,div[data-testid="stTextArea"] label{font-size:.78rem;font-weight:600;color:#394840}
+div[data-testid="stTextArea"] textarea{background:var(--white);border-color:var(--line);border-radius:5px;color:var(--ink);font-family:var(--sans);line-height:1.6}
+div[data-testid="stTextArea"] textarea:focus{border-color:#6b9b82;box-shadow:0 0 0 2px #39775b17}
+div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:var(--white);border-color:var(--line);border-radius:5px}
+div[data-testid="stMetric"]{background:var(--white);padding:.95rem 1rem;border:1px solid var(--line);border-radius:5px}
+div[data-testid="stMetricLabel"] p{color:var(--muted);font-size:.74rem}
+div[data-testid="stMetricValue"]{font-family:var(--display);color:var(--ink)}
+div[data-testid="stVerticalBlockBorderWrapper"]{border-color:var(--line)!important;border-radius:7px!important;background:var(--white)}
+div[data-testid="stForm"]{border:0;padding:0;background:transparent}
+div[data-testid="stAlert"]{border-radius:5px}
+@media(max-width:700px){.block-container{padding-left:1rem;padding-right:1rem}.brand{margin-bottom:.5rem}h1{font-size:2.25rem!important}}
