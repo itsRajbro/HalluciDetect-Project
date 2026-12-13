@@ -6,6 +6,32 @@ from pathlib import Path
 
 import streamlit as st
 
+
+st.markdown("""
+<style>
+    /* Hide Streamlit's default header */
+    header[data-testid="stHeader"] {
+        display: none;
+    }
+
+    /* Hide Streamlit toolbar */
+    div[data-testid="stToolbar"] {
+        display: none;
+    }
+
+    /* Hide deploy button */
+    .stDeployButton {
+        display: none;
+    }
+
+    /* Remove unnecessary top spacing */
+    .block-container {
+        padding-top: 0rem;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+
 from src.application.inference import HalluciDetectService, InferenceUnavailable
 
 
