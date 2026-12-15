@@ -1,4 +1,4 @@
-"""Late fusion of detector scores (Person 1). Implements docs/fusion_analysis_plan.md.
+"""Late fusion of detector scores. Method details are in docs/fusion.md.
 
     S_hybrid = w0 + w1 * S_1 + w2 * S_2 [+ ...]      (inputs standardized, higher = more hallucinated)
 
@@ -18,7 +18,7 @@ answer lengths. (Labels are only used afterwards by ``analyze`` / the evaluator.
 Notes
   * Fusion needs validation AND test scores of every input on exactly the same samples.
   * A pair-constant input (e.g. global SE) cancels inside a pair, so it cannot change pair-level
-    accuracy; it can only help by calibrating across questions (plan, section 2).
+    accuracy; it can only help by calibrating across questions.
   * Validation scores written for the hybrid are the out-of-fold ones (honest); test scores
     come from the model fitted on all of validation.
 """
@@ -318,7 +318,7 @@ def run_fusion(specs: Sequence[InputSpec], val_samples: Sequence[Sample], test_s
     Never reads test labels. Returns a dict with the loaded inputs, the fit, the written paths and
     the design matrices (for `analyze`).
 
-    ``allow_partial=True`` (plan amendment 4): when an input covers only part of a split, fit on the
+    ``allow_partial=True``: when an input covers only part of a split, fit on the
     validation samples covered by EVERY input (at least ``min_val_pairs`` question pairs) and score only
     the test samples covered by every input (e.g. the length-controlled set). The coverage is recorded
     in the run metadata and the analysis is restricted accordingly.
@@ -379,7 +379,7 @@ def run_fusion(specs: Sequence[InputSpec], val_samples: Sequence[Sample], test_s
     base = "-".join(feat_names)
 
     common_extra = {
-        "plan": "docs/fusion_analysis_plan.md",
+        "plan": "docs/fusion.md",
         "inputs": [{"name": li.spec.name, "transform": li.spec.transform, "val_path": str(li.spec.val_path),
                     "test_path": str(li.spec.test_path), "detector": li.val_meta.detector,
                     "variant": li.val_meta.variant, "config_hash": li.val_meta.config_hash,
@@ -443,7 +443,7 @@ def analyze(result: dict, val_samples: Sequence[Sample], test_samples: Sequence[
             ctrl_samples: Optional[Sequence[Sample]] = None, *, n_boot: int = 5000, seed: int = 0) -> dict:
     """Primary and secondary comparisons of the plan: hybrid vs each input, vs the unfitted average.
 
-    Primary (plan section 5): the paired-bootstrap CI of AUROC(hybrid) - AUROC(input) on the
+    Primary rule: the paired-bootstrap CI of AUROC(hybrid) - AUROC(input) on the
     length-controlled set must exclude 0 in the positive direction for EVERY input.
     """
     val_samples, test_samples = list(result["val_samples"]), list(result["test_samples"])   # samples actually used
@@ -489,7 +489,7 @@ def analyze(result: dict, val_samples: Sequence[Sample], test_samples: Sequence[
             out["paired"][label][f"hybrid_minus_{n}"] = C.paired_bootstrap_diff(
                 samples, hyb, sc, thr_h, thr, cluster=cluster, n_boot=n_boot, seed=seed)["metric_differences_a_minus_b"]
 
-    # plan section 5: primary verdict on the length-controlled set, against every input
+    # Primary verdict on the length-controlled set, against every input.
     if "length_controlled" in out["paired"]:
         diffs = [out["paired"]["length_controlled"][f"hybrid_minus_{n}"]["auroc"] for n in inputs]
         if all(d["lo"] is not None and d["lo"] > 0 for d in diffs):

@@ -34,6 +34,7 @@ results/tables/*
 # Secrets
 .env
 *.key
+.streamlit/secrets.toml
 
 
 # Local experimental checkpoints

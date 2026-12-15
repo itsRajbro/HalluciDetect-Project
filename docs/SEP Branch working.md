@@ -3,6 +3,8 @@ HALLUCIDETECT
 # & SE–SEP Fusion Plan
 Implementation summary, results, reproducibility notes, limitations, and next steps
 
+> Historical SEP handoff. Its proposed fusion steps below predate the completed implementation and are superseded by the single current fusion guide at [`docs/fusion.md`](fusion.md).
+
 | Project field | Current recorded value |
 | --- | --- |
 | Workstream | Person 3 — Semantic Entropy Probes (SEP) |

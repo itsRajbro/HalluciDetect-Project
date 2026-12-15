@@ -1,4 +1,4 @@
-"""Fit and evaluate the SE + SEP hybrid (late fusion). Person 1. Implements docs/fusion_analysis_plan.md.
+"""Fit and evaluate the SE + SEP hybrid (late fusion); see docs/fusion.md.
 
     python -m experiments.run_fusion \\
         --input se  <se_validation.jsonl>  <se_test.jsonl> \\
@@ -10,7 +10,7 @@ Every --input is `NAME VALIDATION_RUN TEST_RUN` (any two schema run files; the S
 `validation_<tag>.jsonl` names are fine). `--logit NAME ...` fuses those inputs in logit space (use it
 for probability outputs such as SEP, whose scores saturate near 0 and 1).
 
-Secondary analyses (plan section 7):  --add-length   adds log(answer length) as an extra input.
+Secondary sensitivity analysis:  --add-length   adds log(answer length) as an extra input.
 
 Writes (outputs/detectors/hybrid/<variant>/{validation,test}.jsonl):
     <names>-lr   fitted logistic-regression fusion (validation scores are out-of-fold)
@@ -87,7 +87,7 @@ def main(argv=None) -> int:
     print("=" * 100)
     print(f"coverage: validation {cov['validation_used']} of {cov['validation_total']} samples, "
           f"test {cov['test_used']} of {cov['test_total']} samples"
-          + ("   <- PARTIAL (plan amendment 4: fit on covered validation samples; claims limited to what is covered)"
+          + ("   <- PARTIAL (fit on covered validation samples; claims limited to what is covered)"
              if cov["partial"] else ""))
     print(f"inputs: {', '.join(f'{s.name} ({s.transform})' for s in specs)}"
           + ("  + log(answer length)" if args.add_length else ""))
@@ -97,7 +97,7 @@ def main(argv=None) -> int:
           + f"   intercept {d['intercept_standardized']:+.3f}")
     print("raw-scale weights:    " + "   ".join(f"{k} {v:+.4g}" for k, v in d["weights_raw_scale"].items()))
     if d["negative_weights"]:
-        print(f"NOTE: negative weight(s) for {d['negative_weights']} (reported as fitted, not clipped; see plan section 3)")
+        print(f"NOTE: negative weight(s) for {d['negative_weights']} (reported as fitted, not clipped; see docs/fusion.md)")
     print(f"threshold {fit.threshold['value']:.4f} ({fit.threshold['criterion']}, on out-of-fold validation scores)")
     if not args.dry_run:
         for k in ("lr", "avg"):
@@ -144,7 +144,7 @@ def main(argv=None) -> int:
             print(f"  {k:<24} dAUROC {_fmt(a)}   {tag}")
 
     print("\n" + "=" * 100)
-    print("4. PRIMARY DECISION (plan section 5: length-controlled set, against every input)")
+    print("4. PRIMARY DECISION (length-controlled set, against every input; see docs/fusion.md)")
     print("=" * 100)
     print(out["primary_verdict"])
 

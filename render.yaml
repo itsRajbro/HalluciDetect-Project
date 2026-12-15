@@ -1,9 +1,0 @@
-services:
-  - type: web
-    runtime: static
-    name: hallucidetect-demo
-    branch: main
-    rootDir: demo_site
-    buildCommand: echo "Static site; no build step required"
-    staticPublishPath: .
-    autoDeployTrigger: commit

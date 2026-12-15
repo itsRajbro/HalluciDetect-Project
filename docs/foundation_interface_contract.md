@@ -1,9 +1,7 @@
-# HalluciDetect: Common Foundation Interface Contract
+﻿# HalluciDetect: Common Foundation Interface Contract
 
-Applies to Person 1 (baselines + evaluation), Person 2 (Semantic Entropy) and Person 3 (Semantic Entropy Probes).
-Written against the repository state at the `v0.1-foundation` freeze.
-After the tag, **anything in sections 1 and 2 changes only with agreement from all three people.**
-Setup, branching and merging commands are in `docs/TEAMMATE_WORKFLOW.md`.
+Historical interface contract written against the repository state at the `v0.1-foundation` freeze.
+It records the original shared conventions and split/model settings. For the current project overview and local setup, see the root `README.md`.
 
 ## 0. Freeze reference
 
@@ -57,7 +55,7 @@ Answer length alone separates the classes at 0.97 AUROC on the full test set, so
 
 ## 4. Usage recipes
 
-Common to all (setup in `docs/TEAMMATE_WORKFLOW.md`):
+Common setup is documented in the root `README.md`:
 
 ```python
 from src.common.config import get_config
