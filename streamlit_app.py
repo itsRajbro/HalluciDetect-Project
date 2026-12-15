@@ -136,7 +136,6 @@ elif page == "Analyze":
         with st.form("analysis_form", clear_on_submit=False):
             question = st.text_area("Question", height=90, max_chars=1200, placeholder="Enter the question that was asked.")
             answer = st.text_area("Model answer", height=125, max_chars=6000, placeholder="Paste the answer you want to analyze.")
-            knowledge = st.text_area("Supporting knowledge · optional", height=100, max_chars=12000, placeholder="Add a source passage or context if available.")
             method = st.selectbox(
                 "Analysis method",
                 ["SEP", "SE", "Fusion"],
@@ -157,7 +156,7 @@ elif page == "Analyze":
             try:
                 service = get_service()
                 with st.spinner(f"Running {method} inference…"):
-                    result = service.analyze(method, question, answer, knowledge)
+                    result = service.analyze(method, question, answer)
                 st.markdown('<hr class="soft-rule">', unsafe_allow_html=True)
                 with st.container(border=True):
                     st.markdown('<div class="eyebrow">RESULT</div>', unsafe_allow_html=True)

@@ -8,7 +8,7 @@ HalluciDetect is a completed research implementation for comparing signals that 
 
 ## What the app does
 
-The Streamlit app has Home, Analyze, and About pages. On Analyze, a user enters a question and model answer, can optionally provide supporting knowledge, and selects one method:
+The Streamlit app has Home, Analyze, and About pages. On Analyze, a user enters a question and model answer and selects one method. The interactive app uses a question-only prompt; the benchmark used supporting knowledge as context.
 
 - **SEP:** runs the saved supervised probe on Llama hidden states.
 - **SE:** samples multiple answers, groups semantically similar answers with a natural language inference (NLI) model, and scores the supplied answer against those clusters.
@@ -69,7 +69,7 @@ The table reports saved estimates from the 5,000-resample fusion evaluation. AUR
 
 The length-only baseline falls from 0.9665 full-test AUROC to about 0.51 on the length-controlled subset. This large change shows why full-test results alone can overstate detector quality on this dataset.
 
-Accuracy and thresholds depend on the selected operating point. A displayed score is not necessarily calibrated as a real-world probability. Individual inputs to the app can differ from the benchmark prompt, especially when supporting knowledge is omitted; the app notes this because benchmark thresholds may not transfer.
+Accuracy and thresholds depend on the selected operating point. A displayed score is not necessarily calibrated as a real-world probability. The app's question-only prompt differs from the knowledge-conditioned benchmark, so validation thresholds may not transfer to interactive inputs.
 
 ## Limitations and future work
 
