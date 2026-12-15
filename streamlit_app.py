@@ -214,9 +214,5 @@ else:
         st.write("Combines the SE candidate score and SEP logit with saved validation-fit logistic regression. The evaluation did not establish a clear AUROC improvement over SEP on the length-controlled subset.")
     st.subheader("Evaluation setup")
     st.write("The project uses HaluEval QA with 20,000 samples: 15,998 train, 2,002 validation, and 2,000 held-out test samples. Results are specific to this dataset, prompt, model, and evaluation protocol.")
-    st.markdown('<hr class="soft-rule">', unsafe_allow_html=True)
-    st.markdown("**Base model:** `meta-llama/Llama-3.2-3B-Instruct` · pinned project revision · NF4 4-bit.  \n**SEP variant:** `mean_answer_layer_16`.  \n**SE equivalence model:** `facebook/bart-large-mnli`.")
-    st.caption("The app loads model assets only when analysis is first requested. It does not run training when opened.")
-
 st.markdown('<hr class="soft-rule">', unsafe_allow_html=True)
 st.markdown('<div class="small-muted">HalluciDetect · Research application · Outputs are risk signals, not factual guarantees.</div>', unsafe_allow_html=True)
