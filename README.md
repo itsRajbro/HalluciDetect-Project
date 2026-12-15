@@ -69,6 +69,8 @@ The table reports saved estimates from the 5,000-resample fusion evaluation. AUR
 
 The length-only baseline falls from 0.9665 full-test AUROC to about 0.51 on the length-controlled subset. This large change shows why full-test results alone can overstate detector quality on this dataset.
 
+The comparison figure used by the app's Results page can be regenerated with `python -m experiments.plot_model_aurocs`; the output is `results/figures/auroc_all_models.png`.
+
 Accuracy and thresholds depend on the selected operating point. A displayed score is not necessarily calibrated as a real-world probability. The app's question-only prompt differs from the knowledge-conditioned benchmark, so validation thresholds may not transfer to interactive inputs.
 
 ## Limitations and future work

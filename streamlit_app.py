@@ -68,7 +68,7 @@ with left:
 with center:
     page = st.radio(
         "Main navigation",
-        ["Home", "Analyze", "About"],
+        ["Home", "Analyze", "Results", "About"],
         horizontal=True,
         label_visibility="collapsed",
         key="page_nav",
@@ -192,6 +192,17 @@ elif page == "Analyze":
                 )
                 st.error("Analysis could not be completed. Check the inference environment and try again.")
                 st.caption(f"Technical error: {type(exc).__name__}")
+
+elif page == "Results":
+    st.markdown('<div class="eyebrow">HELD-OUT EVALUATION</div>', unsafe_allow_html=True)
+    st.title("Results")
+    st.markdown('<div class="lede">AUROC compares how well each method ranks hallucinated answers above factual answers. Higher is better.</div>', unsafe_allow_html=True)
+    figure_path = Path(__file__).parent / "results/figures/auroc_all_models.png"
+    if figure_path.is_file():
+        st.image(str(figure_path), use_container_width=True)
+        st.caption("Bars show saved AUROC estimates; error bars show 95% bootstrap confidence intervals. The length-controlled subset has 274 samples (137 matched groups). Fusion did not show a statistically clear AUROC improvement over SEP.")
+    else:
+        st.info("The saved AUROC figure is not available in this checkout. Generate it with `python -m experiments.plot_model_aurocs`.")
 
 else:
     st.markdown('<div class="eyebrow">PROJECT NOTES</div>', unsafe_allow_html=True)

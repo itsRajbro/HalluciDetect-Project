@@ -29,6 +29,7 @@ models/
 # Experiment outputs
 results/logs/*
 results/figures/*
+!results/figures/auroc_all_models.png
 results/tables/*
 
 # Secrets
