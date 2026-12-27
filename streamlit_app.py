@@ -1,8 +1,12 @@
 """Streamlit interface for interactive HalluciDetect research inference."""
 from __future__ import annotations
 
+import json
 import logging
+import os
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 import streamlit as st
 
@@ -52,6 +56,55 @@ st.markdown(f"<style>{style}</style>", unsafe_allow_html=True)
 def get_service() -> HalluciDetectService:
     """Initialize once per Streamlit process and reuse for later analyses."""
     return HalluciDetectService()
+
+
+def analyze_answer(method: str, question: str, answer: str) -> dict:
+    """Use a remote local-GPU inference API when configured; otherwise run locally."""
+    api_url = os.environ.get("INFERENCE_API_URL", "").strip().rstrip("/")
+    if not api_url:
+        return get_service().analyze(method, question, answer)
+
+    api_token = os.environ.get("INFERENCE_API_TOKEN", "")
+    if not api_token:
+        raise InferenceUnavailable(
+            "INFERENCE_API_TOKEN is missing from the Streamlit app secrets."
+        )
+
+    body = json.dumps(
+        {"method": method, "question": question, "answer": answer}
+    ).encode("utf-8")
+    request = Request(
+        f"{api_url}/analyze",
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_token}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urlopen(request, timeout=600) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        try:
+            detail = json.loads(exc.read().decode("utf-8")).get("error")
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            detail = None
+        raise InferenceUnavailable(
+            detail or f"The inference service returned HTTP {exc.code}."
+        ) from exc
+    except URLError as exc:
+        raise InferenceUnavailable(
+            "The local inference service is unreachable. Check that it and its Cloudflare tunnel are running."
+        ) from exc
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise InferenceUnavailable(
+            "The inference service returned an invalid response."
+        ) from exc
+
+    if not isinstance(result, dict):
+        raise InferenceUnavailable("The inference service returned an invalid response.")
+    return result
 
 
 def go_to_analyze() -> None:
@@ -154,9 +207,8 @@ elif page == "Analyze":
             st.error("Enter the model answer you want to analyze.")
         else:
             try:
-                service = get_service()
                 with st.spinner(f"Running {method} inference…"):
-                    result = service.analyze(method, question, answer)
+                    result = analyze_answer(method, question, answer)
                 st.markdown('<hr class="soft-rule">', unsafe_allow_html=True)
                 with st.container(border=True):
                     st.markdown('<div class="eyebrow">RESULT</div>', unsafe_allow_html=True)
@@ -183,7 +235,7 @@ elif page == "Analyze":
                 st.caption("These are detector signals, not proof of factuality. Compare answers with reliable evidence.")
             except InferenceUnavailable as exc:
                 st.error(str(exc))
-                st.caption("Inference needs the project’s saved model artifacts, access to the pinned Llama model, and the configured CUDA environment.")
+                st.caption("Check that the inference host is running with its saved model artifacts, Hugging Face access, and CUDA available.")
             except ValueError as exc:
                 st.error(str(exc))
             except Exception as exc:

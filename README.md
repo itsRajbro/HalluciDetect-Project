@@ -129,6 +129,44 @@ Then start the UI:
 streamlit run streamlit_app.py
 ```
 
+### Keep the Streamlit Community Cloud UI and use a local GPU for inference
+
+Streamlit Community Cloud does not share your computer's GPU. To keep the deployed UI on
+Community Cloud without changing the trained model or detectors, run the authenticated
+inference bridge on the GPU computer and let the deployed UI call it. The computer, model
+process, and tunnel must stay online while the deployed UI is used.
+
+In PowerShell, activate the project environment, set a random API token for this session,
+and start the bridge:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+$env:INFERENCE_API_TOKEN = (& python -c "import secrets; print(secrets.token_urlsafe(32))").Trim()
+$env:INFERENCE_API_TOKEN
+python -m src.application.inference_api
+```
+
+Copy the printed token into the deployed app's **Settings → Secrets**. In a second PowerShell
+window, create a tunnel to the bridge (port 8502):
+
+```powershell
+& "$env:USERPROFILE\Downloads\cloudflared-windows-amd64.exe" tunnel --url http://127.0.0.1:8502
+```
+
+In the Streamlit app's **Settings → Secrets**, set these root-level values, using the URL
+printed by `cloudflared` and the same API token:
+
+```toml
+INFERENCE_API_URL = "https://your-tunnel.trycloudflare.com"
+INFERENCE_API_TOKEN = "paste-the-generated-token-here"
+```
+
+Do not add the token to Git. Quick Tunnel URLs change when restarted, so update
+`INFERENCE_API_URL` in the app secrets after starting a new tunnel. The tunnel has no email
+PIN because the deployed app's server-to-server API request cannot complete an interactive
+email challenge; the API requires the bearer token instead. Push the updated app code to the
+GitHub branch connected to Streamlit Community Cloud so it redeploys.
+
 To install test and notebook tools as well:
 
 ```powershell
